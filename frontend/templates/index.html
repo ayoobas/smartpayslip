@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Welcome page{% endblock title %}
+
+{% block main-content %}
+
+
+
+<section class="hero-section">
+   
+   
+{% comment %} start {% endcomment %}
+    <div class="container py-5">
+
+        <!-- Hero -->
+        <div class="hero-card">
+
+            <i class="fas fa-users fa-3x text-warning mb-4"></i>
+
+            <h1>Welcome to Payroll Management System</h1>
+
+            <p class="lead mt-4">
+                Manage staff records, salary rates,
+                deductions and generate payslips efficiently.
+            </p>
+
+            <button class="btn btn-gold mt-3">
+                Get Started
+            </button>
+
+        </div>
+
+        <!-- Cards -->
+        <div class="row mt-5 g-4">
+
+            <div class="col-md-4">
+                <div class="feature-card">
+
+                    <div class="icon-circle">
+                        <i class="fas fa-users"></i>
+                    </div>
+
+                    <h3>Total Staff</h3>
+                    <h4>(25)</h4>
+
+                    <p>
+                        Register and manage employee information.
+                    </p>
+
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card">
+
+                    <div class="icon-circle">
+                        <i class="fas fa-file-invoice"></i>
+                    </div>
+
+                    <h3> Monthly Payroll</h3>
+                    <h4>£45,000 </h4>
+
+                    <p>
+                        Generate payslips with automatic deductions.
+                    </p>
+
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card">
+
+                    <div class="icon-circle">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+
+                    <h3>Salary Rate</h3>
+
+                    <p>
+                        Configure salary, tax and pension rates.
+                    </p>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+    {% comment %} end of {% endcomment %}
+
+ 
+</section>
+
+{% endblock main-content%}

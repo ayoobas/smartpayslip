@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Payroll Management System|| {% block title %}{% endblock title %}</title>
+
+
+    <link href = "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel = "stylesheet"
+    />
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet"/>
+    <title>Document</title>
+    <link rel = "stylesheet" href = "{% static '/css/owl.carousel.min.css' %}" />
+    <link rel = "stylesheet" href = "{% static '/css/all.min.css' %}" />
+     <link rel = "stylesheet" href = "{% static '/css/style.css' %}" />
+     <link rel="stylesheet" href="{% static '/css/indexstyle.css' %}">
+</head>
+<body>
+ <div class="container-fluid">
+<div class = "row"> 
+<div class = "col-sm-12">
+ {% comment %} start {% endcomment %}
+ <div class="sidebar">
+
+<a href = "{% url 'home' %}">
+    <div class="brand">
+        <i class="fas fa-users"></i>
+        Payroll System
+    </div></a>
+
+    <ul class="nav flex-column">
+
+        <li class="nav-item">
+            <a href="{% url 'stafflist' %}" class="nav-link active">
+                <i class="fas fa-users"></i>
+                Staff
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a href="#" class="nav-link">
+                <i class="fas fa-file-invoice"></i>
+                Payslip
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a href="#" class="nav-link">
+                <i class="fas fa-dollar-sign"></i>
+                Salary Rate
+            </a>
+        </li>
+
+
+
+    </ul>
+
+    <hr><ul class="nav flex-column pb-3">
+        <li class="nav-item">
+            <a href="#" class="nav-link">
+                <i class="fas fa-cog"></i> Settings
+            </a>
+        </li>
+        <li class="nav-item">
+        {% comment %} {% url 'logout' %} {% endcomment %}
+            <a href="#" class="nav-link text-danger">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </li>
+    </ul>
+
+</div>
+
+<!-- Main -->
+<div class="main-content">
+
+    <!-- Top Bar -->
+    <div class="topbar d-flex justify-content-end align-items-center px-4">
+
+        <div class="dropdown">
+            <button class="btn">
+                <i class="fas fa-user-circle fa-2x"></i>
+                welcome Ayo
+            </button>
+        </div>
+
+    </div>
+    {% comment %} end here {% endcomment %}
+
+    </div>
+</div>
+<div class="overlay" id="overlay"></div>
+
+
+{% comment %} Section 2 {% endcomment %}
+
+</div>
+</div>
+
+{% block information %}{% endblock information %}
+{% block main-content %}{% endblock main-content %}
+
+<footer class = "container-fluid fixed-bottom text-white text-center p-2 mt-5">
+Payroll Management System © 2026
+Developed By: OBAZ Tech
+
+</footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js" integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy" crossorigin="anonymous"></script>   
+    <script src = "https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" ></script>
+    <script src = "{% static 'js/owl.carousel.min.js' %}"></script>
+     <script src = "{% static 'js/all.min.js' %}"></script>
+    <script src = "{% static 'js/myscript.js' %}"></script>
+
+    {% comment %} This is to hide message after 5s {% endcomment %}
+    <script>
+  setTimeout(function() {
+    let alerts = document.querySelectorAll('.alert');
+    alerts.forEach(function(alert) {
+      alert.classList.remove('show'); // fade out
+      setTimeout(() => {
+        if (alert) alert.remove();
+      }, 500); // wait for fade animation
+    });
+  }, 5000);
+
+  {% comment %} start for toggle {% endcomment %}
+const menuToggle = document.getElementById('menuToggle');
+const sidebar = document.querySelector('.sidebar');
+const overlay = document.getElementById('overlay');
+
+menuToggle.addEventListener('click', () => {
+    sidebar.classList.toggle('show');
+    overlay.classList.toggle('show');
+});
+
+overlay.addEventListener('click', () => {
+    sidebar.classList.remove('show');
+    overlay.classList.remove('show');
+});
+</script>
+</body>
+</html>

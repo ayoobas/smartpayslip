@@ -1,0 +1,218 @@
+
+/* start of style */
+:root{
+            --gold:#d4af37;
+            --gold-light:#fff8e6;
+            --gold-dark:#8b6f00;
+        }
+
+        body{
+            background:#f8f6f0;
+            font-family:'Segoe UI',sans-serif;
+        }
+
+        /* Sidebar */
+      .sidebar{
+    width:260px;
+    min-height:100vh;
+    background:linear-gradient(
+        180deg,
+        #f7d66b,
+        #d4af37
+    );
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:1000;
+    transition:all .3s ease;
+}
+        .brand{
+            color:#222;
+            font-size:30px;
+            margin-bottom:40px;
+            text-align:center;
+        }
+
+        .sidebar .nav-link{
+            color:#222;
+            font-size:20px;
+            padding:15px 25px;
+            margin:10px;
+            border-radius:12px;
+        }
+
+        .sidebar .nav-link:hover,
+        .sidebar .nav-link.active{
+            background:white;
+        }
+
+        .sidebar .nav-link i{
+            width:30px;
+        }
+
+        /* Main Content */
+        .main-content{
+            margin-left:260px;
+        .main-content{
+    margin-left:260px;
+    transition:all .3s ease;
+}
+        }
+
+        /* Top Bar */
+        .topbar{
+            background:white;
+            height:80px;
+            box-shadow:0 2px 10px rgba(0,0,0,.08);
+        }
+
+        .hero-card{
+            background:white;
+            border-radius:25px;
+            padding:60px;
+            text-align:center;
+            box-shadow:0 5px 20px rgba(0,0,0,.08);
+        }
+
+        .hero-card h1{
+            color:#2d1b00;
+            font-weight:700;
+        }
+
+        .btn-gold{
+            background:var(--gold);
+            color:white;
+            border:none;
+            padding:12px 35px;
+        }
+
+        .btn-gold:hover{
+            background:#b89320;
+            color:white;
+        }
+
+        .feature-card{
+            border:none;
+            border-radius:20px;
+            background:white;
+            padding:40px;
+            text-align:center;
+            box-shadow:0 5px 20px rgba(0,0,0,.08);
+            transition:.3s;
+            height:100%;
+        }
+
+        .feature-card:hover{
+            transform:translateY(-5px);
+        }
+
+        .icon-circle{
+            width:90px;
+            height:90px;
+            border-radius:50%;
+            background:var(--gold-light);
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            margin:auto;
+            margin-bottom:20px;
+        }
+
+        .icon-circle i{
+            font-size:40px;
+            color:var(--gold-dark);
+        }
+
+        footer{
+            text-align:center;
+            padding:25px;
+            color:#666;
+        }
+
+        @media(max-width:768px){
+
+            .sidebar{
+                width:100%;
+                min-height:auto;
+                position:relative;
+            }
+
+            .main-content{
+                margin-left:0;
+            }
+
+            .sidebar .nav{
+                flex-direction:row;
+                justify-content:center;
+                flex-wrap:wrap;
+            }
+        }
+
+            @media(max-width:1000px){
+
+            .sidebar{
+                width:100%;
+                min-height:auto;
+                position:relative;
+            }
+
+            .main-content{
+                margin-left:0;
+            }
+
+            .sidebar .nav{
+                flex-direction:row;
+                justify-content:center;
+                flex-wrap:wrap;
+            }
+        }
+/* end of style */
+#togglePassword ,#ctogglePassword{
+    float: right;
+    margin-left: -25px;
+    margin-top: -30px;
+    right: 10px;
+    position: relative;
+    z-index: 2;
+
+}
+
+.form-control {
+     padding: 10px !important;
+}
+
+.fixed-col {
+  width: 100px;
+  max-width: 100px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fixed-col-dat {
+  width: 170px;
+  max-width: 170px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gradient-double {
+  border: none;
+  height: 4px;
+  background: linear-gradient(to bottom, #333 33%, transparent 33%, transparent 66%, #333 66%);
+}
+
+.welcome-user {
+  background-color: #fff;
+  border-radius: 8px;
+  font-weight: 600;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  display: inline-block;
+}
+
+.gradient-double {
+    height: 3px;
+    background: linear-gradient(to right, #28a745, #81c784, #28a745);
+    border: none;
+    margin: 1rem 0;
+  }  
