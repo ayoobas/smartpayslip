@@ -75,7 +75,7 @@
 
     <td>
         {% if staff.staff_picture %}
-        <img src="{{ staff.staff_picture.url }}" alt="">
+        <img src="{{ staff.staff_picture }}" alt="">
         {% endif %}
     </td>
 
@@ -150,7 +150,18 @@
                     </ul>
                 </nav>
 
+              
+
             </div>
+              {% comment %} generate payslip {% endcomment %}
+                    <div class="col-md-8 text-md-end mt-3 mt-md-0">
+             <form method="POST" action="">
+    {% csrf_token %}
+    
+  
+</form>
+
+                {% comment %} end generate payslip {% endcomment %}
 
         </div>
 

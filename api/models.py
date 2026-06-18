@@ -1,16 +1,16 @@
 from django.db import models
-POSITION_CHOICES = [
-        ('Manager', 'Manager'),
-        ('Developer', 'Developer'),
-        ('Accountant', 'Accountant'),
-        ('HR', 'HR'),
-        ('Staff', 'Staff'),
-    ]
+# POSITION_CHOICES = [
+#         ('Manager', 'Manager'),
+#         ('Developer', 'Developer'),
+#         ('Accountant', 'Accountant'),
+#         ('HR', 'HR'),
+#         ('Staff', 'Staff'),
+#     ]
 
 # Create your models here.
     
 class SalaryRates(models.Model):
-    position = models.CharField(max_length=50, choices=POSITION_CHOICES)
+    position = models.CharField(max_length=50, blank=True, null=True)
     salary = models.DecimalField(max_digits=10, decimal_places=2)
     tax = models.DecimalField(max_digits=10,decimal_places=2)
     pension = models.DecimalField(max_digits=10, decimal_places=2)
@@ -26,7 +26,7 @@ class Staff(models.Model):
     fname = models.CharField(max_length=100)
     lname =  models.CharField(max_length=100)
     email = models.EmailField(unique=True)
-    position = models.CharField(max_length=50, choices=POSITION_CHOICES,  blank=True, null=True)
+    position = models.ForeignKey(SalaryRates,on_delete=models.CASCADE, blank=True, null=True)
     staff_picture = models.ImageField(upload_to='staff_pictures/', blank=True, null=True)
     address = models.CharField(max_length=100, blank=True, null=True)
     hiredate = models.DateField()
@@ -35,8 +35,10 @@ class Staff(models.Model):
         verbose_name_plural = "Staff"  # Prevents Django from adding "s"
     
     def __str__(self):
-        return f"{self.fname}"
+        return f"{self.id}"
 
+    # position/ SalaryRates
+    # staff/staffid
     
 class Staffpay(models.Model):
     staff = models.ForeignKey(Staff,on_delete=models.CASCADE)

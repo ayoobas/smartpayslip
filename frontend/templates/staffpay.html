@@ -1,0 +1,162 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Staff Pay{% endblock title %}
+
+{% block main-content %}
+
+
+<div class="container page-header mt-4">
+<div class="row">
+    <div>
+      <h1 class="page-title">
+            <i class="fas fa-users me-2"></i>
+            Staff Payment 
+        </h1>
+    </div>
+    </div>
+        {% comment %} for messages {% endcomment %}
+ {% if form.non_field_errors %}
+         {% for error in form.non_field_errors %}
+        <p class= "alert alert-danger my-3">{{error}}</p>
+        {% endfor %}
+     {% endif %}
+
+    {% if messages %}
+  {% for msg in messages %}
+    <div class="alert alert-{{ msg.tags }} alert-dismissible fade show" role="alert">
+      {{ msg }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+ {% comment %} for messages {% endcomment %}
+        <div class="content-card ">
+
+            <!-- Search & Add -->
+            <div class="row mb-4">
+
+                <div class="col-md-4">
+                    <input type="text"
+                           class="form-control"
+                           placeholder="Search by payday...">
+                </div>
+
+                <div class="col-md-8 text-md-end mt-3 mt-md-0">
+                    <a href="{% url 'payroll' %}"
+                       class="btn btn-gold">
+                        <i class="fas fa-plus"></i>
+                        Add Payday
+                    </a>
+                </div>
+
+            </div>
+
+            <!-- Staff Table -->
+            <div class="table-responsive">
+
+                <table class="table align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>S/N</th>
+                            <th>Staff</th>
+                            {% comment %} position /salary rate {% endcomment %}
+                            <th>Position</th>
+                            <th>Net Salary</th>
+                            <th>Pension</th>
+                            <th>Tax Amount</th>
+                              <th> PayDay</th>
+                            <th width="180">Actions</th>
+                        </tr>
+                    </thead>
+<tbody>
+{% for staffpay in page_obj %}
+<tr>
+    <td>{{ forloop.counter }}</td>
+
+    <td>
+      
+      {{ staffpay.staff.fname }} {{ staffpay.staff.lname }}
+    </td>
+
+    <td>{{ staffpay.salary_rate.position }}</td>
+    <td>{{ staffpay.net_salary }}</td>
+    <td>{{ staffpay.pension_amount }}</td>
+    <td>{{ staffpay.tax_amount }}</td>
+    <td>{{ staffpay.payday}}</td>
+    <td>
+  
+        <a href="{% url 'payadvice' staffpay.id %}"
+           class="btn btn-outline-warning btn-sm">
+            View Payslip
+        </a>
+{% comment %} {% url 'delete_staff' staff.id %} {% endcomment %}
+      
+    </td>
+</tr>
+{% endfor %}
+</tbody>
+
+
+                </table>
+
+            </div>
+
+            <!-- Pagination -->
+            <div class="d-flex justify-content-between align-items-center mt-3">
+
+                <small>
+                    Showing 1 to 2 of 20 entries
+                </small>
+
+                <nav>
+                    <ul class="pagination mb-0">
+                        {% if page_obj.has_previous %}
+      <li class="page-item">
+        <a class="page-link" href="?page=1" aria-label="First">
+          <span aria-hidden="true">&laquo;&laquo;</span>
+        </a>
+      </li>
+      <li class="page-item">
+        <a class="page-link" href="?page={{ page_obj.previous_page_number }}">Previous</a>
+      </li>
+    {% else %}
+      <li class="page-item disabled"><span class="page-link">&laquo;&laquo;</span></li>
+      <li class="page-item disabled"><span class="page-link">Previous</span></li>
+    {% endif %}
+
+    <li class="page-item active">
+      <span class="page-link">
+        Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+      </span>
+    </li>
+
+    {% if page_obj.has_next %}
+      <li class="page-item">
+        <a class="page-link" href="?page={{ page_obj.next_page_number }}">Next</a>
+      </li>
+      <li class="page-item">
+        <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}" aria-label="Last">
+          <span aria-hidden="true">&raquo;&raquo;</span>
+        </a>
+      </li>
+    {% else %}
+      <li class="page-item disabled"><span class="page-link">Next</span></li>
+      <li class="page-item disabled"><span class="page-link">&raquo;&raquo;</span></li>
+    {% endif %}
+                    </ul>
+                </nav>
+
+              
+
+            </div>
+         
+
+        </div>
+
+    </div>
+
+</div>
+</div>
+
+{% endblock main-content %}

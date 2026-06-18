@@ -1,0 +1,185 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Staff Pay{% endblock title %}
+
+{% block main-content %}
+
+
+<div class="container page-header mt-4">
+  <div class="row my-4">
+  <div class="col-md-12 text-center">
+ <h3> OBAZ Farm Pay Advice</h3>
+ <hr>
+  </div>
+
+                <div class="col-md-2 text-center">
+
+                    <img src="{{ staffinfo.staff_picture }}"
+                         class="rounded-circle img-fluid shadow"
+                         alt="Employee">
+
+                </div>
+
+                <div class="col-md-5">
+
+                    <table class="table table-borderless">
+                  
+                        <tr>
+                            <th>Employee Name</th>
+                            <td>{{staffinfo.fname}} {{staffinfo.lname}}</td>
+                        </tr>
+
+                      
+
+                        <tr>
+                            <th>Position</th>
+                            <td>{{staffinfo.position}}</td>
+                        </tr>
+
+                          <tr>
+                            <th>Email </th>
+                            <td>{{staffinfo.email}}</td>
+                        </tr>
+                    </table>
+
+                </div>
+
+                <div class="col-md-5">
+
+                    <table class="table table-borderless">
+                        <tr>
+                            <th>Pay Day</th>
+                            <td>{{pay.payday}}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Address</th>
+                            <td>{{staffinfo.address}}</td>
+                        </tr>
+
+                      
+                    </table>
+
+                </div>
+
+            </div>
+
+            <!-- Earnings & Deductions -->
+            <div class="row g-4">
+
+                <div class="col-md-6">
+
+                    <div class="card border-success">
+
+                        <div class="card-header bg-success-subtle">
+                            <h4 class="mb-0 text-success">
+                                Earnings
+                            </h4>
+                        </div>
+
+                        <div class="card-body">
+
+                            <div class="d-flex justify-content-between">
+                                <span>Gross Salary</span>
+                                <strong><span id="gross_salary_val">$0.00</span></strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <div class="card border-danger">
+
+                        <div class="card-header bg-danger-subtle">
+                            <h4 class="mb-0 text-danger">
+                                Deductions
+                            </h4>
+                        </div>
+
+                        <div class="card-body">
+
+                            <div class="d-flex justify-content-between mb-3">
+                            <span>Pension Amount</span>
+                               <strong>$<span id="pension_val">{{ pay.pension_amount }}</span></strong>
+                            </div>
+
+                            <div class="d-flex justify-content-between">
+                                <span>Tax Amount</span>
+                               <strong>$<span id="tax_val">{{ pay.tax_amount }}</span></strong>
+                            </div>
+                            <br>
+                             <div class="d-flex justify-content-between">
+                                <span >Total Deduction</span>
+                              <strong><span id="total_deduction_val">$0.00</span></strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Net Salary -->
+            <div class="card mt-4 border-warning bg-warning-subtle">
+
+                <div class="card-body">
+
+                    <div class="row align-items-center">
+
+                        <div class="col-md-8">
+
+                            <h5 class="text-muted">
+                                Net Pay Due
+                            </h5>
+
+                          <h1 class="fw-bold text-warning">$<span id="net_salary_val">{{ pay.net_salary }}</span></h1>
+
+                        </div>
+
+                        <div class="col-md-4 text-md-end">
+                        <small class="text-muted">
+                             Amount in words</small>
+                    <p class="mb-0 fw-semibold text-secondary">
+        {{ salary_in_words }}
+                </p>
+</div>
+
+                    </div>
+
+                </div>
+
+            </div>
+            
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        // 1. Pull raw text values from the HTML page layout
+        const pension = parseFloat(document.getElementById("pension_val").innerText) || 0;
+        const tax = parseFloat(document.getElementById("tax_val").innerText) || 0;
+        const netPay = parseFloat(document.getElementById("net_salary_val").innerText) || 0;
+
+        // 2. Run the math logic equations
+        const totalDeduction = tax + pension;
+        const grossSalary = tax + pension + netPay;
+
+        // 3. Output the results formatted beautifully back into the DOM
+        document.getElementById("total_deduction_val").innerText = "$" + totalDeduction.toLocaleString(undefined, {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+
+        document.getElementById("gross_salary_val").innerText = "$" + grossSalary.toLocaleString(undefined, {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+    });
+</script>
+
+{% endblock main-content %}

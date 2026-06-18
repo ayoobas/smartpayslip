@@ -11,6 +11,8 @@ urlpatterns = [
     path("Staffpay/<int:pk>/", views.StaffpayDetails.as_view()),
     path("Staff/<int:pk>/", views.StaffDetails.as_view()),
     path("SalaryRate/<int:pk>/", views.SalaryRateDetails.as_view()),
+     
+
 
     #To create on single end point
     path("", views.api_root),

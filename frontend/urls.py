@@ -5,4 +5,10 @@ urlpatterns = [
      path("", views.home, name = "home"),
     path("staff/", views.stafflist, name = 'stafflist'),
     path("addstaff/", views.addstaff, name = 'addstaff'),
+     path("payroll/", views.generatepayroll, name = "payroll"),
+     path("viewstaffpay/", views.viewstaffpay, name = "viewstaffpay"),
+       path('payadvice/<int:pk>/', views.payslip, name = "payadvice"),
+
  ]
+
+

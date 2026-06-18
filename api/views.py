@@ -51,6 +51,8 @@ class SalaryRateDetails(generics.RetrieveUpdateDestroyAPIView):
 
 
 
+
+
     
 
 

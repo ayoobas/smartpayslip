@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Generate Payroll {% endblock title %}
+{% load crispy_forms_tags %}
+{% block main-content %}
+
+<style>
+.btn-gold:hover {
+        background-color: #e6c200 !important;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(255, 215, 0, 0.3) !important;
+    }
+    input[type="date"]:focus {
+        border-color: #FFD700 !important;
+        box-shadow: 0 0 0 0.25rem rgba(255, 215, 0, 0.2) !important;
+    }
+</style>
+<div class="container py-5">
+    <div class="row justify-content-center">
+    
+        <div class="col-md-6 col-lg-5">
+            
+            {% if messages %}
+                {% for msg in messages %}
+                    <div class="alert alert-{{ msg.tags }} alert-dismissible fade show border-0 shadow-sm mb-4" role="alert">
+                        {{ msg }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="card-header bg-dark py-3 text-center">
+                    <h5 class="text-white mb-0 fw-semibold tracking-wide text-uppercase">
+                        <i class="fas fa-bolt text-warning me-2"></i> Payroll
+                    </h5>
+                </div>
+                
+                <div class="card-body p-4 bg-white text-center">
+                    <p class="text-muted small mb-4">
+                        Select an operational target date. The system will loop through every active worker profile, calculate tax/pension dynamically.
+                    </p>
+
+                    <form method="POST" action="">
+                        {% csrf_token %}
+                        
+                        <div class="mb-4 text-start">
+                            <label for="date" class="form-label h6 fw-bold text-secondary mb-2">Target Processing Paydate</label>
+                            <input type="date" id="date"  min="{% now 'Y-m-d' %}" name="payday" class="form-control form-control-lg border-2" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-gold w-100 py-3 fw-bold shadow border-0 text-uppercase tracking-wider" 
+                                style="background-color: #FFD700; color: #111; transition: all 0.2s;"
+                                onclick="return confirm('Are you sure you want to run calculations and generate payrecords for ALL staff members?');">
+                            <i class="fas fa-calculator me-2"></i>Generate payslip
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="card-footer bg-light py-2 text-center text-muted small border-0">
+                    Calculations base values match individual SalaryRate models.
+                </div>
+            </div>
+  
+        </div>
+       
+    </div>
+   
+       
+   
+</div>
+ 
+<script>
+function clearForm(buttonElement) {
+    // Finds the closest <form> tag wrapping this button
+    const form = buttonElement.closest('form');
+    
+    // Resets all text inputs, emails, dates, and file pickers completely
+    form.querySelectorAll('input').forEach(input => {
+        if (input.type !== 'hidden' && input.type !== 'submit') {
+            input.value = '';
+        }
+    });
+    
+    // Resets any dropdown selects if you add them later
+    form.querySelectorAll('select').forEach(select => {
+        select.selectedIndex = 0;
+    });
+}
+
+</script>
+
+{% endblock main-content %}
+
+
