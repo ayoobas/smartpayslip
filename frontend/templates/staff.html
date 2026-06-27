@@ -85,16 +85,19 @@
     <td>{{ staff.position }}</td>
     <td>{{ staff.hiredate}}</td>
     <td>
-    {% comment %} {% url 'update_staff' staff.id %} {% endcomment %}
-        <a href="#"
-           class="btn btn-outline-warning btn-sm">
-            View More
-        </a>
-{% comment %} {% url 'delete_staff' staff.id %} {% endcomment %}
-        <a href="#"
-           class="btn btn-outline-danger btn-sm">
-            Delete
-        </a>
+<div class="d-flex align-items-center gap-2">
+    <a href="{% url 'editstaff' staff.id %}" class="btn btn-outline-warning btn-sm">
+        View More
+    </a>
+
+    <form method="POST" action="{% url 'deletestaff' staff.id %}" class="m-0">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-sm btn-danger fw-bold"
+                onclick="return confirm('CRITICAL WARNING: Are you absolutely sure you want to permanently delete this employee profile? This action cannot be undone.');">
+            <i class="fas fa-trash-alt me-1"></i> Delete
+        </button>
+    </form>
+</div>
     </td>
 </tr>
 {% endfor %}

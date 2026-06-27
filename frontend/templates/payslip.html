@@ -1,8 +1,9 @@
-{% extends 'base.html' %}
+{% extends 'basepayslip.html' %}
 {% load static %}
 {% block title %}Staff Pay{% endblock title %}
 
 {% block main-content %}
+
 
 
 <div class="container page-header mt-4">
@@ -14,8 +15,8 @@
 
                 <div class="col-md-2 text-center">
 
-                    <img src="{{ staffinfo.staff_picture }}"
-                         class="rounded-circle img-fluid shadow"
+                    <img src="{{ staffinfo.staff_picture.url }}"
+                         class="rounded-circle img-fluid shadow" style = "height:100px; width: auto"
                          alt="Employee">
 
                 </div>
@@ -81,7 +82,7 @@
 
                             <div class="d-flex justify-content-between">
                                 <span>Gross Salary</span>
-                                <strong><span id="gross_salary_val">$0.00</span></strong>
+                                <strong><span id="gross_salary_val"><span>${{ gross_salary|floatformat:2 }}</span></strong>
                             </div>
 
                         </div>
@@ -114,7 +115,7 @@
                             <br>
                              <div class="d-flex justify-content-between">
                                 <span >Total Deduction</span>
-                              <strong><span id="total_deduction_val">$0.00</span></strong>
+                              <strong><span id="total_deduction_val">${{ total_deduction|floatformat:2 }}</span></strong>
                             </div>
 
                         </div>

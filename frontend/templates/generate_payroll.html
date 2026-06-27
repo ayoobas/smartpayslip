@@ -14,7 +14,34 @@
         border-color: #FFD700 !important;
         box-shadow: 0 0 0 0.25rem rgba(255, 215, 0, 0.2) !important;
     }
+#payroll-loader-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.7);
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        color: white;
+    }
+    .spinner-gold {
+        color: #FFD700 !important;
+    }
+
 </style>
+
+ <div id="payroll-loader-overlay" style="display: none;">
+    <div class="spinner-border spinner-gold mb-3" style="width: 3.5rem; height: 3.5rem;" role="status">
+        <span class="visually-hidden">Loading...</span>
+    </div>
+    <h4 class="fw-bold text-uppercase tracking-wide">Generating Payroll...</h4>
+    <p class="text-light small">Calculating deductions, rendering PDF payadvices, and mailing staff.</p>
+</div>
+
 <div class="container py-5">
     <div class="row justify-content-center">
     
@@ -41,53 +68,50 @@
                         Select an operational target date. The system will loop through every active worker profile, calculate tax/pension dynamically.
                     </p>
 
-                    <form method="POST" action="">
+                    <!-- Added id="payroll-form" to hook into JavaScript -->
+                    <form method="POST" action="" id="payroll-form">
                         {% csrf_token %}
                         
                         <div class="mb-4 text-start">
                             <label for="date" class="form-label h6 fw-bold text-secondary mb-2">Target Processing Paydate</label>
-                            <input type="date" id="date"  min="{% now 'Y-m-d' %}" name="payday" class="form-control form-control-lg border-2" required>
+                            <input type="date" id="date" min="{% now 'Y-m-d' %}" name="payday" class="form-control form-control-lg border-2" required>
                         </div>
 
-                        <button type="submit" class="btn btn-gold w-100 py-3 fw-bold shadow border-0 text-uppercase tracking-wider" 
-                                style="background-color: #FFD700; color: #111; transition: all 0.2s;"
-                                onclick="return confirm('Are you sure you want to run calculations and generate payrecords for ALL staff members?');">
+                        <!-- Removed onclick; handled via form submission listener below instead -->
+                        <button type="submit" id="submit-btn" class="btn btn-gold w-100 py-3 fw-bold shadow border-0 text-uppercase tracking-wider" 
+                                style="background-color: #FFD700; color: #111; transition: all 0.2s;">
                             <i class="fas fa-calculator me-2"></i>Generate payslip
                         </button>
                     </form>
-                </div>
-                
-                <div class="card-footer bg-light py-2 text-center text-muted small border-0">
-                    Calculations base values match individual SalaryRate models.
-                </div>
+                </div>  
             </div>
-  
         </div>
-       
     </div>
-   
-       
-   
 </div>
- 
-<script>
-function clearForm(buttonElement) {
-    // Finds the closest <form> tag wrapping this button
-    const form = buttonElement.closest('form');
-    
-    // Resets all text inputs, emails, dates, and file pickers completely
-    form.querySelectorAll('input').forEach(input => {
-        if (input.type !== 'hidden' && input.type !== 'submit') {
-            input.value = '';
-        }
-    });
-    
-    // Resets any dropdown selects if you add them later
-    form.querySelectorAll('select').forEach(select => {
-        select.selectedIndex = 0;
-    });
-}
 
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+        const form = document.getElementById("payroll-form");
+        const loader = document.getElementById("payroll-loader-overlay");
+        const submitBtn = document.getElementById("submit-btn");
+
+        form.addEventListener("submit", function (event) {
+            // 1. Prompt confirmation confirmation window first
+            const confirmGeneration = confirm('Are you sure you want to run calculations and generate payrecords for ALL staff members?');
+            
+            if (confirmGeneration) {
+                // 2. If user confirmed, unhide our loading screen
+                loader.style.display = "flex";
+                
+                // 3. Disable the submit button to stop double-click submission cycles
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = `<i class="fas fa-spinner fa-spin me-2"></i>Processing...`;
+            } else {
+                // If they click cancel, stop form execution entirely
+                event.preventDefault();
+            }
+        });
+    });
 </script>
 
 {% endblock main-content %}

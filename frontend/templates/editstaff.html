@@ -1,0 +1,147 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Edit Staff {% endblock title %}
+{% load crispy_forms_tags %}
+{% block main-content %}
+
+<style>
+    body {
+        background-color: #f8f9fa !important;
+    }
+    .card {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    /* Subtle enhancements to override base Crispy/Bootstrap default flattening inputs */
+    .crispy-wrapper .form-control, 
+    .crispy-wrapper .form-select {
+        border-radius: 8px !important;
+        padding: 0.6rem 0.9rem;
+        border: 1px solid #dee2e6;
+        transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+    }
+    .crispy-wrapper .form-control:focus, 
+    .crispy-wrapper .form-select:focus {
+        border-color: #0d6efd;
+        box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
+    }
+    .crispy-wrapper label {
+        font-weight: 500;
+        color: #495057;
+        margin-bottom: 0.4rem;
+    }
+</style>
+<div class="container py-5">
+    
+    <div class="row mb-5 align-items-center">
+        <div class="col">
+            <h1 class="display-6 fw-bold text-dark mb-1">
+                <i class="fas fa-user-plus text-primary me-2"></i>Add Staff Member
+            </h1>
+            <p class="text-muted mb-0">Update Staff Information.</p>
+        </div>
+        <div class="col-auto">
+            <a href="{% url 'stafflist' %}" class="btn btn-outline-secondary px-4 rounded-pill shadow-sm">
+                <i class="fas fa-arrow-left me-2"></i>Back to Directory
+            </a>
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            
+            {% if form.non_field_errors %}
+                {% for error in form.non_field_errors %}
+                    <div class="alert alert-danger shadow-sm border-0 d-flex align-items-center mb-4" role="alert">
+                        <i class="fas fa-exclamation-triangle me-3 fs-5"></i>
+                        <div>{{ error }}</div>
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            {% if messages %}
+                {% for msg in messages %}
+                    <div class="alert alert-{% if msg.tags == 'error' %}danger{% else %}{{ msg.tags }}{% endif %} alert-dismissible fade show shadow-sm border-0 d-flex align-items-center mb-4" role="alert">
+                        {% if msg.tags == 'success' %}
+                            <i class="fas fa-check-circle me-3 fs-5 text-success"></i>
+                        {% else %}
+                            <i class="fas fa-info-circle me-3 fs-5"></i>
+                        {% endif %}
+                        <div>{{ msg }}</div>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="card-header content-card bg-gradient py-3 px-4">
+                    <h5 class="card-title text-black mb-0 fw-semibold">
+                        <i class="fas fa-id-card me-2"></i>Profile Credentials
+                    </h5>
+                </div>
+                <div class="card-body p-4 p-md-5 bg-white">
+                    <form method="POST" action = "" enctype="multipart/form-data" class="needs-validation" novalidate>
+                        {% csrf_token %}
+                        
+                        <div class="crispy-wrapper mb-4">
+            {{ form.fname|as_crispy_field }}
+    {{ form.lname|as_crispy_field }}
+    {{ form.email|as_crispy_field }}
+    {{ form.position|as_crispy_field }}
+    {{ form.address|as_crispy_field }}
+    {{ form.hiredate|as_crispy_field }}
+
+    <div class="mb-3">
+        {{ form.staff_picture|as_crispy_field }}
+        
+        {% if form.initial.staff_picture %}
+            <div class="mt-2 p-2 border rounded bg-light d-flex align-items-center">
+                <img src="{{ form.initial.staff_picture }}" 
+                     class="img-thumbnail rounded-circle me-3" 
+                     style="height: 60px; width: 60px; object-fit: cover;" 
+                     alt="Preview">
+                <small class="text-muted">Currently uploaded file file link active on server profile.</small>
+            </div>
+        {% endif %}
+    </div>
+                        </div>
+                        
+                        <hr class="text-muted my-4 opacity-25">
+
+                        <div class="d-md-flex justify-content-end align-items-center gap-3 mt-4">
+                            <button type="reset" onclick="clearForm(this)"  class="btn btn-light px-4 py-2 border rounded-3 text-secondary w-100 w-md-auto mb-2 mb-md-0">
+                                Clear Entries
+                            </button>
+                            <button type="submit" class="btn content-card px-5 py-2 fw-semibold rounded-3 shadow w-100 w-md-auto">
+                                <i class="fas fa-save me-2"></i>Edit Staff Profile
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+<script>
+function clearForm(buttonElement) {
+    // Finds the closest <form> tag wrapping this button
+    const form = buttonElement.closest('form');
+    
+    // Resets all text inputs, emails, dates, and file pickers completely
+    form.querySelectorAll('input').forEach(input => {
+        if (input.type !== 'hidden' && input.type !== 'submit') {
+            input.value = '';
+        }
+    });
+    
+    // Resets any dropdown selects if you add them later
+    form.querySelectorAll('select').forEach(select => {
+        select.selectedIndex = 0;
+    });
+}
+
+</script>
+
+{% endblock main-content %}
+
+

@@ -68,6 +68,7 @@ class Staffpay(models.Model):
     class Meta:
         verbose_name = "Staffpay"
         verbose_name_plural = "Staffpay"  # Prevents Django from adding "s"
+        unique_together = ('staff', 'payday')
     
     def __str__(self):
         return f"{self.staff}"
