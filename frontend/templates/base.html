@@ -27,7 +27,7 @@
 <a href = "{% url 'home' %}">
     <div class="brand">
         <i class="fas fa-users"></i>
-        Payroll System
+        OBAZFARM
     </div></a>
 
     <ul class="nav flex-column">
@@ -47,7 +47,7 @@
         </li>
 
         <li class="nav-item">
-            <a href="#" class="nav-link">
+            <a href="{% url 'salaryrate' %}" class="nav-link">
                 <i class="fas fa-dollar-sign"></i>
                 Salary Rate
             </a>
@@ -60,9 +60,26 @@
     <hr><ul class="nav flex-column pb-3">
         <li class="nav-item">
             <a href="#" class="nav-link">
-                <i class="fas fa-cog"></i> Settings
+                <i class="fas fa-cog"></i> ResourceAllocation
             </a>
         </li>
+
+            <li class="nav-item">
+            <a href="#" class="nav-link">
+                <i class="fas fa-cog"></i> SmartInvoice
+            </a>
+        </li>
+            <li class="nav-item">
+            <a href="#" class="nav-link">
+                <i class="fas fa-cog"></i> InventoryMgt
+            </a>
+        </li>
+           <li class="nav-item">
+            <a href="#" class="nav-link">
+                <i class="fas fa-cog"></i> Attendance
+            </a>
+        </li>
+
         <li class="nav-item">
         {% comment %} {% url 'logout' %} {% endcomment %}
             <a href="#" class="nav-link text-danger">

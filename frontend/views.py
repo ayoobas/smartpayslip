@@ -4,7 +4,7 @@ import requests
 from django.urls import path
 from django.contrib import messages
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
-from .forms import StaffForm
+from .forms import StaffForm,SalaryrateForm
 from api.models import Staff, Staffpay, SalaryRates
 from num2words import num2words  # Import the converter tool
 from io import BytesIO
@@ -69,30 +69,36 @@ def stafflist(request):
 
     return render(request, 'staff.html', {'page_obj': page_obj})
 
-# get staffpay
-#The api version
-# def viewstaffpay(request):
-#     url = 'http://127.0.0.1:8000/Staffpay/' 
+def salaryrate(request):
+    url = 'http://127.0.0.1:8000/SalaryRate/' 
     
-#     try:
-#         response = requests.get(url)
-#         # Ensure we got a successful status code before parsing JSON
-#         if response.status_code == 200:
-#             staffpay_list = response.json()
-#         else:
-#             staffpay_list = []
-#     except requests.exceptions.RequestException:
-#         staffpay_list = []
+    try:
+        response = requests.get(url)
+        print('response', response.content)
+        salaryrate_list = response.json() # This is your full list from the API
+    except requests.exceptions.RequestException:
+        salaryrate_list = []
 
-#     # Show 4 payroll records per page
-#     paginator = Paginator(staffpay_list, 4) 
+    # --- Pagination Logic ---
+    # Show 4 books per page
+    paginator = Paginator(salaryrate_list, 4) 
     
-#     # Get page number from request (defaults to page 1)
-#     page_number = request.GET.get('page', 1)
+    # Get the page number from the URL (e.g., ?page=2)
+    page_number = request.GET.get('page')
     
-#     # get_page safely handles non-integers and out-of-range numbers automatically!
-#     page_obj = paginator.get_page(page_number)
-#     return render(request, 'staffpay.html', {'page_obj': page_obj})
+    try:
+        page_obj = paginator.get_page(page_number)
+    except PageNotAnInteger:
+        # If page is not an integer, deliver first page.
+        page_obj = paginator.page(1)
+    except EmptyPage:
+        # If page is out of range, deliver last page of results.
+        page_obj = paginator.page(paginator.num_pages)
+
+    return render(request, 'salaryrate.html', {'page_obj': page_obj})
+
+
+
 
 #viewstaffpay
 
@@ -118,13 +124,13 @@ def addstaff(request):
         
         if form.is_valid():
             url = 'http://127.0.0.1:8000/Staff/' 
-            
+            position_id = form.cleaned_data.get("position").id if form.cleaned_data.get("position") else None
             # 2. Extract clean data from the form
             payload = {
                 "fname": form.cleaned_data.get("fname"),
                 "lname": form.cleaned_data.get("lname"),
                 "email": form.cleaned_data.get("email"),
-                "position": form.cleaned_data.get("position"),
+                "position": position_id,
                 "address": form.cleaned_data.get("address"),
                 "hiredate": str(form.cleaned_data.get("hiredate")),
             }
@@ -137,7 +143,7 @@ def addstaff(request):
             
             # 4. Correctly set up the Token Authorization Header
             headers = {
-                'Authorization': 'Token 2a6eede85d54e7bb0705cf62d79d8be2f9217454'
+                'Authorization': 'Token 06ed2f2288215fbb535b00f2b5745d4ef487db6f'
             }
             
             try:
@@ -149,6 +155,7 @@ def addstaff(request):
                     messages.success(request, "Staff added successfully!")
                     return redirect('stafflist')
                 else:
+                   
                    
                     messages.error(request, f"Failed to add staff: {response.text}")
             
@@ -163,7 +170,7 @@ def editstaff(request, pk):
     url = f'http://127.0.0.1:8000/Staff/{pk}/'
     print("pk", pk)
     headers = {
-        'Authorization': 'Token 2a6eede85d54e7bb0705cf62d79d8be2f9217454'
+        'Authorization': 'Token 06ed2f2288215fbb535b00f2b5745d4ef487db6f'
     }
 
     if request.method == 'POST':
@@ -387,4 +394,51 @@ def generatepayroll(request):
         return redirect('viewstaffpay') 
 
     return render(request, 'generate_payroll.html', locals())
+
+#Add salary rates
+
+def addsalaryrate(request):
+    if request.method == 'POST':
+        # 1. Initialize the form first so it can be used for validation
+        form = SalaryrateForm(request.POST)
+        
+        if form.is_valid():
+            url = 'http://127.0.0.1:8000/SalaryRate/' 
+           
+            # 2. Extract clean data from the form
+            payload = {
+                "position": form.cleaned_data.get("position"),
+                "salary": form.cleaned_data.get("salary"),
+                "tax": form.cleaned_data.get("tax"),
+               
+                "pension": form.cleaned_data.get("pension"),
+                
+            }
+            
+            print('Payload', payload)
+            
+            # 4. Correctly set up the Token Authorization Header
+            headers = {
+                'Authorization': 'Token 06ed2f2288215fbb535b00f2b5745d4ef487db6f'
+            }
+            
+            try:
+                # Send text data, binary files, and auth headers all together
+                response = requests.post(url, data=payload, headers=headers)
+                
+                # Check if the API successfully created the staff record (201 Created)
+                if response.status_code == 201:
+                    messages.success(request, "Salary Rate added successfully!")
+                    return redirect('salaryrate')
+                else:
+                   
+                   
+                    messages.error(request, f"Failed to add Salary rate: {response.text}")
+            
+            except requests.exceptions.ConnectionError:
+                messages.error(request, "Could not connect to the API server.")
+    else:
+        form = SalaryrateForm()
+
+    return render(request, 'addsalaryrates.html', {'form': form})
 

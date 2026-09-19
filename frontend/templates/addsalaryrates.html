@@ -35,12 +35,12 @@
     <div class="row mb-5 align-items-center">
         <div class="col">
             <h1 class="display-6 fw-bold text-dark mb-1">
-                <i class="fas fa-user-plus text-primary me-2"></i>Add Staff Member
+                <i class="fas fa-user-plus text-primary me-2"></i>Add Salary Rates
             </h1>
-            <p class="text-muted mb-0">Create and register a new profile within the corporate staff directory.</p>
+            <p class="text-muted mb-0">Create and register a new salary rate.</p>
         </div>
         <div class="col-auto">
-            <a href="{% url 'stafflist' %}" class="btn btn-outline-secondary px-4 rounded-pill shadow-sm">
+            <a href="{% url 'salaryrate' %}" class="btn btn-outline-secondary px-4 rounded-pill shadow-sm">
                 <i class="fas fa-arrow-left me-2"></i>Back to Directory
             </a>
         </div>
@@ -75,15 +75,16 @@
             <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
                 <div class="card-header content-card bg-gradient py-3 px-4">
                     <h5 class="card-title text-black mb-0 fw-semibold">
-                        <i class="fas fa-id-card me-2"></i>Profile Credentials
+                        <i class="fas fa-id-card me-2"></i>Salary Rates
                     </h5>
                 </div>
                 <div class="card-body p-4 p-md-5 bg-white">
-                    <form method="POST" enctype="multipart/form-data" class="needs-validation" novalidate>
+                    <form method="POST"  class="needs-validation" novalidate>
                         {% csrf_token %}
                         
                         <div class="crispy-wrapper mb-4">
                             {{ form|crispy }}
+                           
                         </div>
                         
                         <hr class="text-muted my-4 opacity-25">
@@ -93,7 +94,7 @@
                                 Clear Entries
                             </button>
                             <button type="submit" class="btn content-card px-5 py-2 fw-semibold rounded-3 shadow w-100 w-md-auto">
-                                <i class="fas fa-save me-2"></i>Save Staff Profile
+                                <i class="fas fa-save me-2"></i>Save
                             </button>
                         </div>
                     </form>

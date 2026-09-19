@@ -11,6 +11,8 @@ urlpatterns = [
      path("payroll/", views.generatepayroll, name = "payroll"),
      path("viewstaffpay/", views.viewstaffpay, name = "viewstaffpay"),
        path('payadvice/<int:pk>/', views.payslip, name = "payadvice"),
+       path("addsalaryrate/", views.addsalaryrate, name = 'addsalaryrate'),
+        path("salaryrate/", views.salaryrate, name = 'salaryrate'),
 
  ]
 

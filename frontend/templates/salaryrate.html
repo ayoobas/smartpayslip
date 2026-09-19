@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 {% load static %}
-{% block title %}Salary Rate{% endblock title %}
+{% block title %}Staff List{% endblock title %}
 
 {% block main-content %}
 
@@ -10,7 +10,7 @@
     <div>
       <h1 class="page-title">
             <i class="fas fa-users me-2"></i>
-           Salary Rate
+            Staff Management
         </h1>
     </div>
     </div>
@@ -42,10 +42,10 @@
                 </div>
 
                 <div class="col-md-8 text-md-end mt-3 mt-md-0">
-                    <a href="{% url 'addstaff' %}"
+                    <a href="{% url 'addsalaryrate' %}"
                        class="btn btn-gold">
                         <i class="fas fa-plus"></i>
-                        Add New Staff
+                        Add Staff Rate
                     </a>
                 </div>
 
@@ -59,12 +59,12 @@
                     <thead>
                         <tr>
                             <th>S/N</th>
-                            <th>Photo</th>
-                            <th>First Name</th>
-                            <th>Last Name</th>
-                            <th>Email</th>
+                           
                             <th>Position</th>
-                              <th>Hire Date</th>
+                            <th>Salary</th>
+                            <th>Tax</th>
+                            <th>Pension</th>
+                             
                             <th width="180">Actions</th>
                         </tr>
                     </thead>
@@ -73,28 +73,27 @@
 <tr>
     <td>{{ forloop.counter }}</td>
 
-    <td>
-        {% if staff.staff_picture %}
-        <img src="{{ staff.staff_picture.url }}" alt="">
-        {% endif %}
-    </td>
+   
 
-    <td>{{ staff.fname }}</td>
-    <td>{{ staff.lname }}</td>
-    <td>{{ staff.email }}</td>
     <td>{{ staff.position }}</td>
-    <td>{{ staff.hiredate}}</td>
+    <td>{{ staff.salary }}</td>
+    <td>{{ staff.tax }}</td>
+    <td>{{ staff.pension }}</td>
+  
     <td>
-    {% comment %} {% url 'update_staff' staff.id %} {% endcomment %}
-        <a href="#"
-           class="btn btn-outline-warning btn-sm">
-            View More
-        </a>
-{% comment %} {% url 'delete_staff' staff.id %} {% endcomment %}
-        <a href="#"
-           class="btn btn-outline-danger btn-sm">
-            Delete
-        </a>
+<div class="d-flex align-items-center gap-2">
+    <a href="{% url 'editstaff' staff.id %}" class="btn btn-outline-warning btn-sm">
+        View More
+    </a>
+
+    <form method="POST" action="{% url 'deletestaff' staff.id %}" class="m-0">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-sm btn-danger fw-bold"
+                onclick="return confirm('CRITICAL WARNING: Are you absolutely sure you want to permanently delete this employee profile? This action cannot be undone.');">
+            <i class="fas fa-trash-alt me-1"></i> Delete
+        </button>
+    </form>
+</div>
     </td>
 </tr>
 {% endfor %}
@@ -158,17 +157,7 @@
              <form method="POST" action="">
     {% csrf_token %}
     
-    <div class="mb-3">
-        <label for="date" class="form-label h5 text-dark fw-semibold mb-2">
-            Enter Pay Date
-        </label>
-        
-        <input type="date" id="date" name="payday" class="form-control mb-3" required>
-        
-        <button type="submit" class="btn btn-gold w-100 py-2 fw-semibold shadow-sm text-dark" style="background-color: #FFD700; border-color: #FFD700;">
-            <i class="fas fa-plus-circle me-2"></i>Generate Payslip
-        </button>
-    </div>
+  
 </form>
 
                 {% comment %} end generate payslip {% endcomment %}
